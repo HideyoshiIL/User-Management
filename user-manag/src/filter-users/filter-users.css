@@ -1,0 +1,59 @@
+.allUsers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  min-width: 600px;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.user {
+  display: flex;
+  border: 1px #4F46E5 solid;
+  background-color: #FFFFFF;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 8px;
+  min-height: 150px;
+  padding: 10px;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 5px 0px 5px rgba(219, 219, 219, 0.644);
+  ;
+}
+
+.userName {
+  color: #0F172A;
+  font-weight: 500;
+}
+
+.userBtns {
+  display: flex;
+  gap: 10px;
+}
+
+.user button {
+  border: none;
+  border-radius: 8px;
+
+}
+
+.user button:focus{
+  outline: none
+}
+
+.fa-pencil:hover {
+  color: #40b66d;
+  cursor: pointer;
+  transform: scale(1.5);
+  transition: calc(0.2s);
+}
+
+
+.fa-trash-o:hover {
+    color: #cf0404;
+  cursor: pointer;
+  transform: scale(1.5);
+  transition: calc(0.2s);
+}

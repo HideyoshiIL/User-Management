@@ -1,0 +1,75 @@
+.container {
+  display: flex;
+  width: 1200px;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  background-color: #F8FAFC;
+  min-height: 700px;
+}
+
+.searchLocation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  width: 400px;
+  height: 70px;
+  border: 1px #4F46E5 solid;
+  border-radius: 8px;
+  margin: 5px;
+  background-color: #FFFFFF;
+}
+
+
+
+.nameOfSearch {
+  color: #0F172A;
+  width: 100%;
+}
+
+.fa-search {
+  height: 25px;
+  text-align: center;
+  margin-right: 6px;
+  color: #4F46E5;
+}
+
+.searchInput {
+  width: 300px;
+  height: 25px;
+  margin-bottom: 5px;
+  border: 1px rgba(0, 0, 0, 0.5) solid;
+  border-radius: 8px;
+}
+
+.searchInput:focus {
+  outline: 1px #4338CA solid;
+}
+
+.loading,
+.error {
+  margin-top: 50px;
+  font-size: large;
+}
+
+.error {
+  text-decoration: underline;
+
+}
+
+.fa-spinner {
+  color: #4338CA
+}
+
+.fa-exclamation {
+  color: red;
+}
+
+
+.fa-user-circle-o {
+  font-size: 40px;
+  margin: 5px;
+}
+
