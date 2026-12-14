@@ -55,7 +55,7 @@ function App() {
       </div>
       {loading && <div className='loading'><i className="fa fa-spinner" aria-hidden="true"></i> Ищем пользователей</div>}
       {errorSearch && <div className='error'><i className="fa fa-exclamation" aria-hidden="true"></i> Ничего не нашли</div>}
-      <FilterUsers users={users} />
+      <FilterUsers users={users} searchQuery={searchQuery} />
     </div>
   )
 }
