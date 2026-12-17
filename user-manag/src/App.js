@@ -24,7 +24,7 @@ function App() {
       }
 
       const result = await resolve.json();
-      return setUsers(result)
+      setUsers(result)
     } catch (error) {
       console.log(error.message)
       setErrorSearch(true)
@@ -37,8 +37,47 @@ function App() {
     getUsers()
   }, [])
 
+  async function changeOfUser(objOfuser) {
+    const resolve = await fetch(`https://jsonplaceholder.typicode.com/users/${objOfuser.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name: objOfuser.name,
+        email: objOfuser.email
+      })
+    })
 
+    if (!resolve.ok) {
+      throw new Error("Что-то пошло не так")
+    }
+    const result = await resolve.json();
+    setUsers(prev => {
+      return prev.map(user => {
+        if (user.id === result.id) {
+          return {
+            ...user,
+            ...result
+          }
+        } else {
+          return user
+        }
+      })
+    })
+  }
 
+  async function deleteUser(id) {
+    const resolve = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
+      method: "DELETE"
+    })
+
+    if (!resolve.ok) {
+      throw new Error("Что-то пошло не так")
+    }
+
+    setUsers(prev => prev.filter(user => user.id !== id))
+  }
 
   return (
     <div className='container'>
@@ -53,9 +92,14 @@ function App() {
           className='searchInput'
         />
       </div>
-      {loading && <div className='loading'><i className="fa fa-spinner" aria-hidden="true"></i> Ищем пользователей</div>}
+      {loading && <div className='loading'><i className="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i> Ищем пользователей</div>}
       {errorSearch && <div className='error'><i className="fa fa-exclamation" aria-hidden="true"></i> Ничего не нашли</div>}
-      <FilterUsers users={users} searchQuery={searchQuery} />
+      <FilterUsers
+        users={users}
+        searchQuery={searchQuery}
+        deleteUser={deleteUser}
+        changeOfUser={changeOfUser}
+      />
     </div>
   )
 }

@@ -2,9 +2,10 @@ import Modal from "./modal/modal"
 import "./filter-users.css"
 import { useState } from "react"
 
-function FilterUsers({ users, searchQuery }) {
+function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
 
-  const [userId, setUserId] = useState(null)
+  const [selectedUser, setSelectedUser] = useState(null)
+
 
   const usersInSeatch = users
     .filter(user => {
@@ -22,10 +23,10 @@ function FilterUsers({ users, searchQuery }) {
             <div className='userEmail'>{user.email}</div>
           </div>
           <div className='userBtns'>
-            <button onClick={() => setUserId(user.id)}><i className="fa fa-pencil" aria-hidden="true"></i></button>
-            <button onClick={() => setUserId(user.id)}><i className="fa fa-trash-o" aria-hidden="true"></i></button>
+            <button onClick={() => setSelectedUser(user)}><i className="fa fa-pencil" aria-hidden="true"></i></button>
+            <button onClick={() => deleteUser(user.id)}><i className="fa fa-trash-o" aria-hidden="true"></i></button>
           </div>
-        </div>
+        </div >
       )
     })
 
@@ -34,7 +35,7 @@ function FilterUsers({ users, searchQuery }) {
       <div className='allUsers'>
         {usersInSeatch}
       </div>
-      {userId !== null && <Modal id={userId} />}
+      {selectedUser !== null && <Modal selectedUser={selectedUser} setSelectedUser={setSelectedUser} changeOfUser={changeOfUser}/>}
     </>
   )
 }
