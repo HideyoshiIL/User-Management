@@ -6,7 +6,6 @@ function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
 
   const [selectedUser, setSelectedUser] = useState(null)
 
-
   const usersInSeatch = users
     .filter(user => {
       if (user.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
@@ -23,8 +22,8 @@ function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
             <div className='userEmail'>{user.email}</div>
           </div>
           <div className='userBtns'>
-            <button onClick={() => setSelectedUser(user)}><i className="fa fa-pencil" aria-hidden="true"></i></button>
-            <button onClick={() => deleteUser(user.id)}><i className="fa fa-trash-o" aria-hidden="true"></i></button>
+            <button onClick={() => setSelectedUser(user)}><i className="fa fa-pencil fa-2x" aria-hidden="true"></i></button>
+            <button onClick={() => deleteUser(user.id)}><i className="fa fa-trash-o fa-2x" aria-hidden="true"></i></button>
           </div>
         </div >
       )
@@ -35,7 +34,7 @@ function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
       <div className='allUsers'>
         {usersInSeatch}
       </div>
-      {selectedUser !== null && <Modal selectedUser={selectedUser} setSelectedUser={setSelectedUser} changeOfUser={changeOfUser}/>}
+      {selectedUser !== null && <Modal selectedUser={selectedUser} setSelectedUser={setSelectedUser} changeOfUser={changeOfUser} />}
     </>
   )
 }

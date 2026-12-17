@@ -83,7 +83,7 @@ function App() {
     <div className='container'>
       <div className='searchLocation'>
         <label htmlFor="search" className='nameOfSearch'>Поиск пользователя</label>
-        <i className="fa fa-search" aria-hidden="true"></i>
+        <i  className="fa fa-search" aria-hidden="true"></i>
         <input id="search"
           type='text'
           value={searchQuery}
