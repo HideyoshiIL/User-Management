@@ -4,7 +4,7 @@ import "./modal.css"
 
 function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
 
-  const [getName, setGetname] = useState(selectedUser.name)
+  const [getName, setGetName] = useState(selectedUser.name)
   const [getEmail, setGetEmail] = useState(selectedUser.email)
 
   useEffect(() => {
@@ -42,7 +42,7 @@ function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
             <label htmlFor="name">Изменить имя</label>
             <input type="text" id="name"
               value={getName}
-              onChange={(e) => { setGetname(e.target.value) }} />
+              onChange={(e) => { setGetName(e.target.value) }} />
           </div>
           <div className="email">
             <label htmlFor="email">Изменить email</label>

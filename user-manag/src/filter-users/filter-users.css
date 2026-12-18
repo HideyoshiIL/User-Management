@@ -7,7 +7,7 @@
   width: 100%;
   gap: 20px;
   margin-top: 20px;
-  box-sizing:border-box
+  box-sizing: border-box
 }
 
 .user {
@@ -65,7 +65,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(250px, 250px));
     gap: 30px;
-}
+  }
 
   .user button {
     width: 50px;
@@ -81,8 +81,14 @@
   }
 
 
-    .user button {
+  .user button {
     width: 50px;
     height: 50px;
   }
+}
+
+.zeroUser {
+  text-align: center;
+  font-size: larger;
+  color:#0F172A;
 }

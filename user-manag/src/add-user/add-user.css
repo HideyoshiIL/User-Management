@@ -1,0 +1,12 @@
+.fa-plus-square-o {
+  text-align: center;
+  margin-left: 6px;
+  margin-bottom: 2px;
+  color: #4F46E5;
+}
+
+.fa-plus-square-o:hover {
+  cursor: pointer;
+  transform: scale(1.2);
+  transition: calc(0.2s);
+}

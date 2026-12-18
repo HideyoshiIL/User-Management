@@ -6,6 +6,7 @@ function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
 
   const [selectedUser, setSelectedUser] = useState(null)
 
+
   const usersInSeatch = users
     .filter(user => {
       if (user.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
@@ -33,6 +34,7 @@ function FilterUsers({ users, searchQuery, changeOfUser, deleteUser }) {
     <>
       <div className='allUsers'>
         {usersInSeatch}
+        {usersInSeatch.length === 0 && <div className="zeroUser">Такого пользователя нет</div>}
       </div>
       {selectedUser !== null && <Modal selectedUser={selectedUser} setSelectedUser={setSelectedUser} changeOfUser={changeOfUser} />}
     </>
