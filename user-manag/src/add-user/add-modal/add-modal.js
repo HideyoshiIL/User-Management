@@ -80,8 +80,9 @@ function AddModal({ createUser, isOpen, setIsOpen }) {
             </div>
 
             <div className="email">
-              <label htmlFor="email">Добавить email</label>
+              <label htmlFor="email">Добавить email </label>
               <input type="email" id="email"
+              className="emailAdd"
                 required
                 placeholder="qwerty@mail.ru"
                 value={getEmail}
