@@ -8,6 +8,7 @@
   background-color: #d8d8d893;
   justify-content: center;
   align-items: center;
+  color: #0F172A;
 }
 
 .modal {
@@ -17,9 +18,8 @@
   box-sizing: border-box;
   border-radius: 5px;
   position: relative;
-  display: flex;
   width: 600px;
-  height: 150px;
+  height: 250px;
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
@@ -48,7 +48,7 @@
 
 .selectionOfChanges {
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: center;
   flex-direction: column;
   gap: 10px;
@@ -56,13 +56,13 @@
 }
 
 
-input {
+.selectionOfChanges input {
   margin-left: 10px;
   border: 1px rgba(0, 0, 0, 0.5) solid;
   border-radius: 8px;
 }
 
-input:focus {
+.selectionOfChanges input:focus {
   outline: 1px #4338CA solid;
 }
 
@@ -71,6 +71,7 @@ input:focus {
 }
 
 .apply {
+  margin-top: 3px;
   width: 100px;
   background-color: #4F46E5;
   color: #ffffff;
@@ -88,4 +89,10 @@ input:focus {
 
 .apply:focus {
   outline: none
+}
+
+.errorSub {
+  font-size: larger;
+  color: red;
+  text-decoration: underline;
 }

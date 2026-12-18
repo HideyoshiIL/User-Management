@@ -7,7 +7,8 @@
   width: 100%;
   gap: 20px;
   margin-top: 20px;
-  box-sizing: border-box
+  box-sizing: border-box;
+  color: #0F172A;
 }
 
 .user {
@@ -90,5 +91,5 @@
 .zeroUser {
   text-align: center;
   font-size: larger;
-  color:#0F172A;
+  color: #0F172A;
 }

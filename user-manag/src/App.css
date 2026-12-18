@@ -8,6 +8,7 @@
   background-color: #F8FAFC;
   min-height: 700px;
   padding: 5px;
+  color: #0F172A;
 }
 
 .searchLocation {
@@ -23,14 +24,13 @@
   background-color: #FFFFFF;
 }
 
-
-
 .nameOfSearch {
   color: #0F172A;
   width: 100%;
 }
 
 .fa-search {
+  margin-right: 5px;
   height: 25px;
   text-align: center;
   color: #4F46E5;
@@ -79,6 +79,7 @@
 
 @media screen and (max-width: 450px) {
   .container {
+    position: relative;
     width: 100%;
     margin: 0;
     padding: 0;
@@ -96,13 +97,12 @@
     font-size: larger;
   }
 
-  .searchLocation .fa-search {
-    display: none;
-  }
+
 
   .searchInput {
     width: 100%;
     margin: 0;
+    margin-top: 5px;
     padding: 0;
     height: 60%;
 

@@ -52,7 +52,7 @@ function App() {
       })
 
       if (!resolve.ok) {
-        throw new Error("Не удалось изменить пользователя")
+        throw new Error("Не удалось обновить пользователя")
       }
 
       const result = await resolve.json();
@@ -69,6 +69,9 @@ function App() {
           }
         })
       })
+
+      return result
+      
     } catch (error) {
       alert(error.message)
     }
@@ -87,34 +90,34 @@ function App() {
   }
 
   async function createUser(objOfUser) {
-    try {
-      const resolve = await fetch(`https://jsonplaceholder.typicode.com/users`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(objOfUser)
-      })
 
-      if (!resolve.ok) {
-        throw new Error("Не удалось создать пользователя")
-      }
+    const resolve = await fetch(`https://jsonplaceholder.typicode.com/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(objOfUser)
+    })
 
-      const result = await resolve.json()
-      setUsers(prev => {
-        return [...prev, result]
-      })
-
-    } catch (error) {
-      alert(error.message)
+    if (!resolve.ok) {
+      throw new Error("Не удалось создать пользователя")
     }
+
+    const result = await resolve.json()
+    setUsers(prev => {
+      return [...prev, result]
+    })
+
+    return result
+
   }
+
 
   return (
     <div className='container'>
       <div className='searchLocation'>
-        <label htmlFor="search" className='nameOfSearch'>Поиск пользователя</label>
-        <i className="fa fa-search " aria-hidden="true"></i>
+        <label htmlFor="search" className='nameOfSearch'>
+          <i className="fa fa-search " aria-hidden="true"></i>Поиск пользователя</label>
         <input id="search"
           type='text'
           value={searchQuery}

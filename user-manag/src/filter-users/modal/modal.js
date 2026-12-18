@@ -6,6 +6,37 @@ function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
 
   const [getName, setGetName] = useState(selectedUser.name)
   const [getEmail, setGetEmail] = useState(selectedUser.email)
+  const [isSubmit, setIsSubmit] = useState(false)
+  const [errorSub, setErrorSub] = useState(null)
+
+  async function subPatch(e) {
+    try {
+      e.preventDefault()
+      setErrorSub(null)
+
+      if (getName.trim().length === 0) {
+        throw new Error("Введите имя пользователя")
+      } else if (getEmail.trim().length === 0) {
+        throw new Error("Введите email пользователя")
+      }
+
+      setIsSubmit(true)
+
+      await changeOfUser({
+        id: selectedUser.id,
+        name: getName,
+        email: getEmail
+      })
+
+
+      setSelectedUser(null)
+
+    } catch (error) {
+      setErrorSub(error.message)
+    } finally {
+      setIsSubmit(false)
+    }
+  }
 
   useEffect(() => {
 
@@ -18,7 +49,7 @@ function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
     document.addEventListener("keydown", holdKey)
 
     return () => {
-      document.removeEventListener("keydown", holdKey )
+      document.removeEventListener("keydown", holdKey)
     }
   }, [selectedUser])
 
@@ -26,36 +57,41 @@ function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
     if (e.target === e.currentTarget) {
       setSelectedUser(null)
     }
-
-    if (e.target.className === "apply") {
-      alert("Меняем данные ")
-      setSelectedUser(null)
-    }
   }
 
   return (
     <div className="bg" onClick={(e) => closeModal(e)}>
       <div className="modal">
-        <button className="closeModal" name="closeModal" onClick={() => setSelectedUser(null)}><i className="fa fa-window-close fa-2x" aria-hidden="true"></i></button>
-        <div className="selectionOfChanges">
-          <div className="name">
-            <label htmlFor="name">Изменить имя</label>
-            <input type="text" id="name"
-              value={getName}
-              onChange={(e) => { setGetName(e.target.value) }} />
+        {errorSub !== null && <div className="errorSub">{errorSub}</div>}
+        {isSubmit && <div className="isSubmit"><i className="fa fa-circle-o-notch fa-spin fa-1x fa-fw"></i>Обновляем пользователя</div>}
+        <button className="closeModal" name="closeModal"
+          onClick={() => setSelectedUser(null)}>
+          <i className="fa fa-window-close fa-2x" aria-hidden="true"></i>
+        </button>
+
+        <form onSubmit={(e) => subPatch(e)}>
+
+          <div className="selectionOfChanges">
+            <div className="name">
+              <label htmlFor="name">Изменить имя</label>
+              <input type="text" id="name"
+                required
+                value={getName}
+                onChange={(e) => { setGetName(e.target.value) }} />
+            </div>
+
+            <div className="email">
+              <label htmlFor="email">Изменить email</label>
+              <input type="email" id="email"
+                required
+                value={getEmail}
+                onChange={(e) => { setGetEmail(e.target.value) }} />
+            </div>
+            <button className="apply" type="submit" disabled={isSubmit}>Применить</button>
           </div>
-          <div className="email">
-            <label htmlFor="email">Изменить email</label>
-            <input type="email" id="email"
-              value={getEmail}
-              onChange={(e) => { setGetEmail(e.target.value) }} />
-          </div>
-        </div>
-        <button className="apply" onClick={() => changeOfUser({
-          id: selectedUser.id,
-          name: getName,
-          email: getEmail
-        })}>Применить</button>
+        </form>
+
+
       </div>
     </div>
   )

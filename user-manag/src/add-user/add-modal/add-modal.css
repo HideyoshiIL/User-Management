@@ -1,4 +1,4 @@
-.bg {
+.addBG {
   display: flex;
   position: fixed;
   top: 0;
@@ -8,9 +8,10 @@
   background-color: #d8d8d893;
   justify-content: center;
   align-items: center;
+  color: #0F172A;
 }
 
-.modal {
+.addModal {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -26,7 +27,7 @@
   border: 1px solid #4338CA;
 }
 
-.closeModal {
+.closeAddModal {
   padding: 0;
   position: absolute;
   top: 2px;
@@ -35,7 +36,7 @@
   background-color: #ffffff00;
 }
 
-.closeModal :hover {
+.closeAddModal :hover {
   color: #4338CA;
   cursor: pointer;
   transform: scale(1.2);
@@ -51,11 +52,11 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 100px;
+  gap: 10px;
   text-align: center;
 }
 
-input {
+.divForm input {
   border: 1px rgba(0, 0, 0, 0.5) solid;
   border-radius: 8px;
 }
@@ -66,6 +67,7 @@ input:focus {
 
 
 .add {
+  margin-top: 8px;
   width: 100px;
   background-color: #4F46E5;
   color: #ffffff;
@@ -83,4 +85,10 @@ input:focus {
 
 .add:focus {
   outline: none
+}
+
+.errorForm {
+  font-size: larger;
+  color: red;
+  text-decoration: underline;
 }
