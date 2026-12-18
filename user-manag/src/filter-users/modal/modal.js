@@ -1,5 +1,5 @@
 
-import { useContext, useEffect, useState } from "react";
+import {useEffect, useState } from "react";
 import "./modal.css"
 
 function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
@@ -24,8 +24,8 @@ function Modal({ selectedUser, setSelectedUser, changeOfUser }) {
 
       await changeOfUser({
         id: selectedUser.id,
-        name: getName,
-        email: getEmail
+        name: getName.trim(),
+        email: getEmail.trim()
       })
 
 

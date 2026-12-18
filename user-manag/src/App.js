@@ -39,42 +39,37 @@ function App() {
   }, [])
 
   async function changeOfUser(objOfuser) {
-    try {
-      const resolve = await fetch(`https://jsonplaceholder.typicode.com/users/${objOfuser.id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          name: objOfuser.name,
-          email: objOfuser.email
-        })
+    const resolve = await fetch(`https://jsonplaceholder.typicode.com/users/${objOfuser.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name: objOfuser.name,
+        email: objOfuser.email
       })
+    })
 
-      if (!resolve.ok) {
-        throw new Error("Не удалось обновить пользователя")
-      }
-
-      const result = await resolve.json();
-
-      setUsers(prev => {
-        return prev.map(user => {
-          if (user.id === result.id) {
-            return {
-              ...user,
-              ...result
-            }
-          } else {
-            return user
-          }
-        })
-      })
-
-      return result
-      
-    } catch (error) {
-      alert(error.message)
+    if (!resolve.ok) {
+      throw new Error("Не удалось обновить пользователя")
     }
+
+    const result = await resolve.json();
+
+    setUsers(prev => {
+      return prev.map(user => {
+        if (user.id === result.id) {
+          return {
+            ...user,
+            ...result
+          }
+        } else {
+          return user
+        }
+      })
+    })
+
+    return result
   }
 
   async function deleteUser(id) {
@@ -129,7 +124,7 @@ function App() {
       </div>
 
       {loading && <div className='loading'><i className="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i> Ищем пользователей</div>}
-      {errorSearch && <div className='error'><i className="fa fa-exclamation" aria-hidden="true"></i> Ничего не нашли</div>}
+      {errorSearch && <div className='error'><i className="fa fa-exclamation" aria-hidden="true"></i>Не удалось найти пользователей</div>}
       <FilterUsers
         users={users}
         searchQuery={searchQuery}
